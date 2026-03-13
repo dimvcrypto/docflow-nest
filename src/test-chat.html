@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input id="msg" placeholder="Сообщение" />
+  <button onclick="send()">Отправить</button>
+  <div id="log"></div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    const socket = io('http://localhost:3000');
+    
+    socket.on('message', data => {
+      document.getElementById('log').innerHTML += '<p>' + data + '</p>';
+    });
+
+    function send() {
+      socket.emit('message', document.getElementById('msg').value);
+    }
+  </script>
+</body>
+</html>
