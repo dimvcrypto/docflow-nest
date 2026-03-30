@@ -1,11 +1,16 @@
 import { Controller, Post, Body } from '@nestjs/common';
+import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { CreateUserDto } from './dto/create-user.dto';
 
+@ApiTags('Auth')
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  @ApiOperation({ summary: 'Регистрация нового пользователя' })
+  @ApiResponse({ status: 201, description: 'Пользователь создан' })
+  @ApiResponse({ status: 400, description: 'Невалидные данные' })
   @Post('register')
   register(@Body() body: CreateUserDto) {
     return this.authService.register(body.email, body.password);
