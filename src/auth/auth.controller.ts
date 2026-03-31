@@ -2,6 +2,7 @@ import { Controller, Post, Body } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
 import { CreateUserDto } from './dto/create-user.dto';
+import { LoginUserDto } from './dto/login-user.dto';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -14,5 +15,12 @@ export class AuthController {
   @Post('register')
   register(@Body() body: CreateUserDto) {
     return this.authService.register(body.email, body.password);
+  }
+
+  @ApiOperation({ summary: 'Логин' })
+  @ApiResponse({ status: 200, description: 'JWT токен' })
+  @Post('login')
+  login(@Body() body: LoginUserDto) {
+    return this.authService.login(body.email, body.password);
   }
 }
