@@ -1,21 +1,14 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
-import * as bcrypt from 'bcrypt';
+import { CommandBus } from '@nestjs/cqrs';
+import { RegisterUserCommand } from './commands/register-user.command';
 
 @Injectable()
 export class AuthService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private commandBus: CommandBus) {}
 
   async register(email: string, password: string) {
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    const user = await this.prisma.user.create({
-      data: {
-        email,
-        password: hashedPassword,
-      },
-    });
-
-    return { message: 'registered', userId: user.id };
+    return this.commandBus.execute(
+      new RegisterUserCommand(email, password),
+    );
   }
 }
