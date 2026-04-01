@@ -12,6 +12,7 @@ async function bootstrap() {
     .setTitle('Docflow API')
     .setDescription('API документация для docflow-nest')
     .setVersion('1.0')
+    .addBearerAuth()
     .build();
 
   // SwaggerModule читает все контроллеры и генерирует документ

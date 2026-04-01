@@ -18,6 +18,14 @@ export class AuthService {
       new RegisterUserCommand(email, password),
     );
   }
+  async getProfile(userId: string) {
+  const user = await this.prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true, email: true, createdAt: true },
+  });
+  return user;
+}
+
 
   async login(email: string, password: string) {
     const user = await this.prisma.user.findUnique({ where: { email } });
